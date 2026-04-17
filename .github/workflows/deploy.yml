@@ -1,4 +1,4 @@
-name: Deploy Jupyter Book
+name: Deploy Notebook to GitHub Pages
 
 on:
   push:
@@ -13,17 +13,24 @@ jobs:
     steps:
       - uses: actions/checkout@v3
 
-      - name: Install uv
-        run: curl -LsSf https://astral.sh/uv/install.sh | sh
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.12"
 
       - name: Install dependencies
-        run: uv sync
+        run: pip install jupyter nbconvert numpy sympy plotly
 
-      - name: Build the book
-        run: uv run jupyter-book build docs/
+      - name: Convert notebook to HTML
+        run: |
+          jupyter nbconvert --to html \
+            --ExecutePreprocessor.timeout=120 \
+            --execute Curves.ipynb \
+            --output index.html \
+            --output-dir out/
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: docs/_build/html
+          publish_dir: out/
