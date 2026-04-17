@@ -1,0 +1,10 @@
+title: CurvesPython
+author: Miraj Samarakkody
+logo: ""
+
+execute:
+  execute_notebooks: "off"
+
+html:
+  use_issues_button: false
+  use_repository_button: false
