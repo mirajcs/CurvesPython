@@ -1,0 +1,11 @@
+[project]
+name = "curvespython"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "jupyter>=1.1.1",
+    "jupyter-book>=2.1.4",
+    "sympy>=1.14.0",
+]
